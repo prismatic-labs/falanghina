@@ -1,0 +1,144 @@
+/* the scrolling story: text on the left, one sticky stage on the right */
+.story-head { padding-bottom: 8px; }
+.story { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; }
+/* the story is a <main>: it fills the window, unlike the explorer's main (style.css), which is capped and padded */
+main.story { max-width: none; margin: 0; padding: 0; }
+/* on computers the title heads the text column, so the map fills the right side from the first screen */
+.story > .story-head { grid-column: 1; grid-row: 1; max-width: none; margin: 0; padding: 36px 28px 0 32px; }
+.story > .story-head h1 { font-size: 32px; }
+.story > .story-head .lede { font-size: 16.5px; }
+.steps { grid-column: 1; grid-row: 2; }
+.stage { grid-column: 2; grid-row: 1 / span 2; }
+.steps { padding: 0 28px 0 32px; position: relative; z-index: 2; }
+/* each card holds the view for about a screen of scrolling */
+.step { min-height: 105vh; display: flex; align-items: center; }
+.step:first-child { min-height: 80vh; }
+.step:last-child { min-height: 100vh; }
+.card { background: var(--paper); border: 1px solid var(--divider); border-radius: 12px; padding: 20px 22px 12px; box-shadow: 0 2px 16px rgba(43, 34, 40, 0.06); opacity: 0.4; transition: opacity 0.4s; }
+.step.active .card { opacity: 1; }
+.card p { font-size: 16.5px; margin: 0 0 12px; }
+.card p.small { font-size: 13.5px; }
+.card b { font-weight: 600; }
+.stage { position: sticky; top: 0; align-self: start; height: 100vh; overflow: hidden; background: var(--surface); }
+#smap, #dots, #ann { position: absolute; inset: 0; }
+#ann { pointer-events: none; overflow: visible; }
+#ann text { font-size: 12px; fill: var(--sec); }
+#ann .axis text { font-size: 12px; fill: var(--sec); }
+.stage.turnable { cursor: grab; touch-action: pan-y; }
+.stage.dragging { cursor: grabbing; }
+.cta { display: inline-block; background: var(--wine); color: #FFF4F6; border-radius: 22px; padding: 8px 20px; text-decoration: none; font-weight: 500; }
+.cta:hover { background: var(--wine-deep); }
+.after { max-width: 900px; margin: 0 auto; padding: 48px 32px 80px; border-top: 1px solid var(--rule); }
+.after li { font-size: 14.5px; color: var(--sec); }
+
+@media (max-width: 860px) {
+  .story { grid-template-columns: 1fr; }
+  /* on phones the title keeps its own first screen, above the map */
+  .story > .story-head { grid-row: 1; padding: 40px 20px 22px; border-bottom: 1px solid var(--rule); }
+  .story > .story-head h1 { font-size: 34px; }
+  .stage { grid-row: 2; grid-column: 1; }
+  .steps { grid-row: 2; grid-column: 1; padding: 0 12px; pointer-events: none; }
+  .step { align-items: flex-end; padding-bottom: 6vh; }
+  .card { pointer-events: auto; opacity: 0; }
+  .step.active .card { opacity: 0.96; }
+  /* the longest card: once read it scrolls away and the chart stays in view on its own */
+  /* (the space above keeps the gap to the card before, which the step change needs) */
+  .step[data-step="days"] { padding-top: 40vh; padding-bottom: 75vh; }
+}
+
+/* the tall 3D steps keep their text in view while the picture changes */
+.step.tall { min-height: 340vh; align-items: flex-start; }
+.step.long { min-height: 150vh; align-items: flex-start; }
+.step.tall .card, .step.long .card { position: sticky; top: 16vh; margin-top: 30vh; }
+.readout { font-size: 17px !important; color: var(--ink); background: var(--surface); border-radius: 8px; padding: 6px 10px; font-variant-numeric: tabular-nums; }
+#annBack { position: absolute; inset: 0; pointer-events: none; }
+#annBack text { font-size: 12px; fill: var(--sec); }
+
+/* language switch */
+.story-head { position: relative; }
+.lang { position: absolute; top: 22px; right: 32px; display: inline-flex; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: var(--paper); }
+.lang button { font: inherit; font-size: 13.5px; border: 0; background: none; color: var(--sec); padding: 5px 14px; cursor: pointer; }
+.lang button.on { background: var(--wine); color: #FFF4F6; }
+
+/* navigation bar: logo, the two pages, the story's chapters, language */
+:root { --bar: 52px; }
+.topbar { position: sticky; top: 0; z-index: 20; height: var(--bar); box-sizing: border-box; display: flex; align-items: center; gap: 28px; padding: 0 32px; background: var(--paper); border-bottom: 1px solid var(--divider); }
+.topbar .brand { display: flex; align-items: center; margin-right: 4px; }
+.topbar .brand img { display: block; height: 26px; width: auto; }
+.topbar .pages, .topbar .chapters { display: flex; gap: 20px; align-items: center; }
+.topbar .chapters { margin-left: auto; gap: 18px; }
+.topbar a { font-size: 14.5px; color: var(--sec); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.topbar a:hover { color: var(--ink); }
+.topbar .pages a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.topbar .chapters a.on { color: var(--ink); border-bottom-color: var(--wine); }
+/* the project's name beside the logo */
+.topbar a.project { font-family: "Space Grotesk", "IBM Plex Sans", sans-serif; font-size: 18px; color: var(--wine); border-left: 1px solid var(--rule); border-bottom: 0; padding: 0 0 0 14px; margin-left: -12px; letter-spacing: -0.01em; line-height: 26px; }
+.topbar a.project:hover { color: var(--wine-deep); }
+@media (max-width: 860px) { .topbar a.project { font-size: 16px; padding-left: 10px; margin-left: -4px; } }
+/* on narrow phones the explorer and research bars need the room for their page links */
+@media (max-width: 560px) { .topbar:not(.story-bar) a.project { display: none; } }
+.topbar .lang { position: static; margin-left: 8px; }
+.topbar .pages + .lang { margin-left: auto; }
+.stage { top: var(--bar); height: calc(100vh - var(--bar)); }
+@media (max-width: 860px) {
+  .topbar { gap: 14px; padding: 0 12px; }
+  .topbar .brand img { height: 20px; }
+  .topbar .chapters { display: none; }
+  .topbar .pages { gap: 14px; }
+  .topbar .pages a { font-size: 13.5px; }
+  .topbar .lang { margin-left: auto; }
+  .topbar .lang button { padding: 4px 9px; font-size: 12.5px; }
+}
+.lang .short, .topbar .pages .short { display: none; }
+/* on narrow phones the page links take their short names, so the language switch still fits */
+@media (max-width: 560px) {
+  .topbar .pages .long { display: none; }
+  .topbar .pages .short { display: inline; }
+  .topbar { gap: 12px; }
+  .topbar .pages { gap: 12px; }
+}
+@media (max-width: 860px) {
+  .topbar a { white-space: nowrap; }
+  .lang .long { display: none; }
+  .lang .short { display: inline; }
+}
+
+/* the index: every step of the story, grouped by chapter */
+.toc-wrap { position: relative; }
+.toc-btn { font: inherit; font-size: 14.5px; color: var(--sec); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.toc-btn:hover, .toc-btn[aria-expanded="true"] { color: var(--ink); }
+.toc { position: absolute; top: calc(100% + 12px); left: -18px; width: 310px; max-height: calc(100vh - var(--bar) - 24px); overflow: auto; background: var(--paper); border: 1px solid var(--divider); border-radius: 12px; box-shadow: 0 8px 28px rgba(43, 34, 40, 0.12); padding: 8px 18px 12px; z-index: 30; }
+.toc-group { padding: 8px 0 6px; border-bottom: 1px solid var(--divider); }
+.toc-ch { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.toc a { display: block; padding: 5px 0 5px 16px; border: 0; font-size: 14.5px; color: var(--sec); position: relative; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); }
+.toc a.on::before { content: ""; position: absolute; left: 2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--wine); transform: rotate(45deg); }
+.toc-more { margin: 10px 0 0; }
+.toc-more a { padding-left: 0; color: var(--wine); }
+@media (max-width: 860px) {
+  .story-bar .pages { display: none; }
+  .story-bar .toc-wrap { position: static; }
+  .toc-btn { font-size: 14px; }
+  .toc { position: fixed; top: var(--bar); left: 0; right: 0; width: auto; max-height: calc(100vh - var(--bar)); border-radius: 0 0 12px 12px; padding: 4px 20px 14px; }
+}
+
+/* the rail: a light column of diamonds at the left edge, one per step (computers only; phones use the index) */
+.rail { position: fixed; left: 8px; top: calc(var(--bar) + (100vh - var(--bar)) / 2); transform: translateY(-50%); z-index: 15; display: flex; flex-direction: column; }
+/* each link is only as wide as its diamond, so the pointer over the card's text never wakes a title */
+.rail a { position: relative; display: flex; align-items: center; width: 14px; height: 17px; padding: 0 4px; box-sizing: border-box; text-decoration: none; }
+.rail a:focus:not(:focus-visible) { outline: none; }
+.rail a.rail-first:not(:first-child) { margin-top: 13px; }
+.rail-d { flex: none; width: 6px; height: 6px; border: 1.4px solid rgba(107, 95, 102, 0.55); background: var(--surface); transform: rotate(45deg); transition: background 0.2s, border-color 0.2s; }
+.rail a:hover .rail-d, .rail a:focus-visible .rail-d { border-color: var(--ink); }
+.rail a.on .rail-d { background: var(--wine); border-color: var(--wine); }
+.rail-t { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--divider); border-radius: 6px; padding: 2px 8px; white-space: nowrap; box-shadow: 0 2px 10px rgba(43, 34, 40, 0.1); transition: opacity 0.15s; }
+.rail a:hover .rail-t, .rail a:focus-visible .rail-t { opacity: 1; }
+@media (min-width: 861px) { .toc-wrap { display: none; } }
+/* on smaller computer screens the chapter links give way to the index menu, so the bar stays on one line */
+@media (min-width: 861px) and (max-width: 1260px) {
+  .story-bar .chapters { display: none; }
+  .story-bar .toc-wrap { display: block; margin-left: auto; }
+  .story-bar .toc { left: auto; right: -18px; }
+}
+@media (max-width: 860px) { .rail { display: none; } }

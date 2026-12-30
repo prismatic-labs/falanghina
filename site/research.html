@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falanghina · Ricerca in corso sui terremoti dei Campi Flegrei</title>
+<meta name="description" content="Le domande che verifichiamo sui dati dei terremoti dei Campi Flegrei, quello che troviamo e gli errori che correggiamo. In English: the questions we test on the Campi Flegrei earthquake data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falanghina · Prismatic Labs">
+<meta property="og:title" content="Falanghina · Ricerca in corso sui terremoti dei Campi Flegrei">
+<meta property="og:description" content="Le domande che verifichiamo sui dati dei terremoti dei Campi Flegrei, quello che troviamo e gli errori che correggiamo. In English: the questions we test on the Campi Flegrei earthquake data.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://prismatic-labs.github.io/falanghina/research.html">
+<meta property="og:image" content="https://prismatic-labs.github.io/falanghina/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mappa di Pozzuoli con migliaia di piccoli terremoti, punti color vino che formano un anello attorno al porto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798661029">
+<link rel="stylesheet" href="story.css?v=1798661029">
+<style>
+  /* one readable column; the two languages sit side by side in the page and the chosen one shows */
+  header.page.research, main.research { max-width: 780px; }
+  html[lang="it"] [data-l="en"], html[lang="en"] [data-l="it"] { display: none; }
+  .research section h2 { font-size: 24px; line-height: 1.25; margin-bottom: 14px; }
+  .research section .note { color: var(--sec); }
+  /* the depth figure: one small panel per group, same scale */
+  .dz { margin: 22px 0 18px; }
+  .dz .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .dz .t { font-size: 13px; line-height: 1.35; color: var(--sec); min-height: 3.3em; margin-bottom: 2px; }
+  .dz .t b { color: var(--ink); font-weight: 600; }
+  .dz svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .dz figcaption { font-size: 13.5px; line-height: 1.5; color: var(--sec); margin-top: 8px; max-width: 860px; }
+  @media (max-width: 560px) { .dz .panels { grid-template-columns: repeat(2, 1fr); row-gap: 22px; } }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a class="brand" href="https://prismaticlabs.ai" aria-label="Prismatic Labs"><img src="img/prismatic-labs.png" alt="Prismatic Labs" width="107" height="26"></a>
+  <a class="project" href="index.html">Falanghina</a>
+  <div class="pages"><a href="index.html"><span data-l="en"><span class="long">The story</span><span class="short">Story</span></span><span data-l="it"><span class="long">Il racconto</span><span class="short">Racconto</span></span></a><a href="explore.html"><span data-l="en"><span class="long">Explore the data</span><span class="short">Data</span></span><span data-l="it"><span class="long">Esplora i dati</span><span class="short">Dati</span></span></a><a href="research.html" aria-current="page"><span data-l="en"><span class="long">Active research</span><span class="short">Research</span></span><span data-l="it"><span class="long">Ricerca in corso</span><span class="short">Ricerca</span></span></a></div>
+  <div class="lang" role="group" aria-label="Language / Lingua">
+    <button type="button" data-lang="en"><span class="long">English</span><span class="short">EN</span></button><button type="button" data-lang="it"><span class="long">Italiano</span><span class="short">IT</span></button>
+  </div>
+</nav>
+
+<header class="page story-head research">
+  <h1><span data-l="en">Active research</span><span data-l="it">Ricerca in corso</span></h1>
+  <p class="lede" data-l="en">Short notes on the questions we test on the Campi Flegrei earthquake data, newest first. The code and the full results are in the <a href="https://github.com/prismatic-labs/falanghina">public repository</a>.</p>
+  <p class="lede" data-l="it">Brevi appunti sulle domande che verifichiamo sui dati dei terremoti dei Campi Flegrei, dal più recente. Il codice e i risultati completi sono nel <a href="https://github.com/prismatic-labs/falanghina">repository pubblico</a>.</p>
+  <p class="notice" data-l="en">This site tells the story of public data. It is not a monitoring service and makes no forecasts: the official information comes from the <a href="https://www.ov.ingv.it/">Osservatorio Vesuviano</a> and the <a href="https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/">Civil Protection Department</a>.</p>
+  <p class="notice" data-l="it">Questo sito racconta dati pubblici. Non è un servizio di monitoraggio e non fa previsioni: le informazioni ufficiali sono quelle dell'<a href="https://www.ov.ingv.it/">Osservatorio Vesuviano</a> e della <a href="https://rischi.protezionecivile.gov.it/it/vulcanico/vulcani-italia/campi-flegrei/">Protezione Civile</a>.</p>
+</header>
+
+<main class="research">
+<section id="depth">
+  <h2><span data-l="en">Did the quakes deepen within each group, or did the deepest group grow?</span><span data-l="it">Le scosse sono scese più in profondità dentro ogni gruppo, o è cresciuto il gruppo più profondo?</span></h2>
+  <p data-l="en">In the story we write that over time the quakes started deeper: half of them started shallower than 1.7 km in the first half of 2022, and shallower than 2.3 km in the second half of 2024. In the same years the west group, under the bay and the deepest of the three, grew, so we wondered whether the deepening came only from there.</p>
+  <p data-l="it">Nel racconto scriviamo che col tempo le scosse sono partite più in profondità: metà partiva a meno di 1,7 km nel primo semestre del 2022, e a meno di 2,3 km nel secondo semestre del 2024. Negli stessi anni è cresciuto il gruppo ovest, sotto il golfo, che è il più profondo dei tre, e ci siamo chiesti se l'approfondimento venisse solo da lì.</p>
+  <p data-l="en">It comes mostly from within the north-east group, under Solfatara and Pisciarelli, where the median depth went from 1.6 to 2.1 km. The east group changed little, and the west group grew without a clear change in depth. Of the 600 metres of deepening, about 500 come from within the groups.</p>
+  <p data-l="it">Viene soprattutto da dentro il gruppo nord-est, sotto la Solfatara e Pisciarelli, dove la profondità mediana è passata da 1,6 a 2,1 km. Il gruppo est è cambiato poco, e il gruppo ovest è cresciuto senza un cambiamento chiaro di profondità. Dei 600 metri di approfondimento, circa 500 vengono da dentro i gruppi.</p>
+  <figure class="dz" id="dz">
+    <div class="panels"></div>
+    <figcaption data-l="en">The median depth of the quakes in each half-year: half of them started above the line and half below. Lower means deeper.</figcaption>
+    <figcaption data-l="it">La profondità mediana delle scosse di ogni semestre: metà è partita sopra la linea e metà sotto. Più in basso vuol dire più in profondità.</figcaption>
+  </figure>
+  <p data-l="en">Counting only the quakes of magnitude 1 or more, which the network records more completely, the north-east still deepens by 0.4 km. In the swarm of February 2025 its quakes were shallow again, but without the five busiest days of that month its median for 2025 is back at 2 km.</p>
+  <p data-l="it">Contando solo le scosse di magnitudo 1 o più, che la rete registra in modo più completo, il nord-est scende ancora di 0,4 km. Nello sciame del febbraio 2025 le sue scosse sono tornate poco profonde, ma senza i cinque giorni più attivi di quel mese la sua mediana nel 2025 torna a 2 km.</p>
+  <p class="note" data-l="en">30 December 2026 · Code and results: <a href="https://github.com/prismatic-labs/falanghina/tree/main/depth">depth</a></p>
+  <p class="note" data-l="it">30 dicembre 2026 · Codice e risultati: <a href="https://github.com/prismatic-labs/falanghina/tree/main/depth">depth</a></p>
+</section>
+
+<section id="storms">
+  <h2><span data-l="en">Do rain or storms set off the strong quakes?</span><span data-l="it">La pioggia o le tempeste fanno partire le scosse forti?</span></h2>
+  <p data-l="en">It had rained before some of the strongest quakes. We wondered whether that was chance, or whether storms lay behind the rain: low pressure, high waves, strong gusts of wind.</p>
+  <p data-l="it">Prima di alcune delle scosse più forti aveva piovuto. Ci siamo chiesti se fosse un caso, o se dietro la pioggia ci fossero delle tempeste: pressione bassa, onde alte, raffiche di vento.</p>
+  <p data-l="en">We found no sign that they play a part. In the week before the 12 quakes of magnitude 4 or more, pressure, waves and wind were the same as in that week in other years. Rain was a little higher, but chance gives a difference that large 6 times in 100, and with slightly weaker quakes it disappears.</p>
+  <p data-l="it">Non abbiamo trovato segni che c'entrino. Nella settimana prima delle 12 scosse di magnitudo 4 o più, pressione, onde e vento erano come nella stessa settimana degli altri anni. La pioggia era un po' più alta, ma una differenza così capita per caso 6 volte su 100, e con scosse un po' più deboli sparisce.</p>
+  <p class="note" data-l="en">30 December 2026 · Code and results: <a href="https://github.com/prismatic-labs/falanghina/tree/main/storms">storms</a></p>
+  <p class="note" data-l="it">30 dicembre 2026 · Codice e risultati: <a href="https://github.com/prismatic-labs/falanghina/tree/main/storms">storms</a></p>
+</section>
+</main>
+
+<script>
+  // Italian unless the reader has picked English (saved in localStorage "falanghina-lang" on a click or by ?lang= in the address)
+  (function () {
+    const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "it" || q === "en") store.set("falanghina-lang", q);
+    let lang = q || store.get("falanghina-lang") || "it";
+    if (lang !== "en") lang = "it";
+    document.documentElement.lang = lang;
+    if (lang === "en") document.title = "Falanghina · Active research on the Campi Flegrei earthquakes";
+    document.querySelectorAll(".lang button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+      b.addEventListener("click", () => { if (b.dataset.lang === lang) return; store.set("falanghina-lang", b.dataset.lang); location.href = location.pathname + "?lang=" + b.dataset.lang + location.hash; });
+    });
+
+    // the depth figure. Numbers from depth/depth_by_zone.py (magnitude 0 or more): median depth in km and number of quakes, by half-year, 2022 H1 to 2024 H2
+    const IT = lang === "it", LOC = IT ? "it-IT" : "en-GB";
+    const DZ = [
+      { nm: ["All quakes", "Tutte le scosse"], long: ["", ""], d: [1.71, 1.76, 1.99, 2.10, 2.20, 2.29], n: [913, 975, 2253, 3156, 5942, 2919] },
+      { nm: ["North-east", "Nord-est"], long: ["under Solfatara and Pisciarelli", "sotto la Solfatara e Pisciarelli"], d: [1.56, 1.64, 1.73, 1.86, 1.93, 2.09], n: [695, 711, 1484, 1957, 3668, 1704] },
+      { nm: ["East", "Est"], long: ["along the coast towards Bagnoli", "lungo la costa verso Bagnoli"], d: [2.61, 2.66, 2.68, 2.69, 2.71, 2.77], n: [123, 209, 510, 784, 1087, 684] },
+      { nm: ["West", "Ovest"], long: ["under the bay and Monte Nuovo", "sotto il golfo e il Monte Nuovo"], d: [3.00, 2.92, 2.85, 2.87, 3.00, 2.96], n: [95, 55, 259, 415, 1187, 531] },
+    ];
+    const f1 = (v) => v.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const f2 = (v) => v.toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const half = (k) => (k % 2 ? (IT ? "luglio-dicembre " : "July to December ") : (IT ? "gennaio-giugno " : "January to June ")) + (2022 + (k >> 1));
+    const W = 180, H = 216, L = 26, R = 24, T = 14, B = 22, D0 = 1.3, D1 = 3.2;
+    const x = (k) => L + 10 + k * (W - L - R - 20) / 5, y = (v) => T + (v - D0) / (D1 - D0) * (H - T - B);
+    const box = document.querySelector("#dz .panels");
+    DZ.forEach((z, p) => {
+      const nm = z.nm[IT ? 1 : 0], long = z.long[IT ? 1 : 0];
+      let s = "";
+      [1.5, 2, 2.5, 3].forEach((g) => {
+        s += `<line x1="${L}" x2="${W - 4}" y1="${y(g)}" y2="${y(g)}" stroke="#EFE6E8"/>`;
+        s += `<text x="${L - 5}" y="${y(g) + 3.5}" text-anchor="end" font-size="10" fill="#6B5F66">${f1(g)}</text>`;
+      });
+      if (p === 0) s += `<text x="${L - 5}" y="${T - 2}" text-anchor="end" font-size="10" fill="#6B5F66">km</text>`;
+      [0, 1, 2].forEach((yr) => { s += `<text x="${(x(2 * yr) + x(2 * yr + 1)) / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#6B5F66">${2022 + yr}</text>`; });
+      s += `<path d="${z.d.map((v, k) => (k ? "L" : "M") + x(k).toFixed(1) + " " + y(v).toFixed(1)).join(" ")}" fill="none" stroke="#8E1F42" stroke-width="2" stroke-linejoin="round"/>`;
+      z.d.forEach((v, k) => {
+        const cx = x(k), cy = y(v), tip = `${nm}, ${half(k)}: ${IT ? "profondità mediana" : "median depth"} ${f2(v)} km, ${z.n[k].toLocaleString(LOC)} ${IT ? "scosse" : "quakes"}`;
+        s += `<path d="M${cx} ${cy - 4.5}L${cx + 4.5} ${cy}L${cx} ${cy + 4.5}L${cx - 4.5} ${cy}Z" fill="#8E1F42" stroke="#FBF7F4" stroke-width="1.5"/>`;
+        s += `<circle cx="${cx}" cy="${cy}" r="11" fill="transparent"><title>${tip}</title></circle>`;
+      });
+      const a = z.d[0], b = z.d[5];
+      s += `<text x="${x(0)}" y="${y(a) - 9}" text-anchor="middle" font-size="11" font-weight="600" fill="#2B2228">${f1(a)}</text>`;
+      s += `<text x="${x(5) + 8}" y="${y(b) + 4}" font-size="11" font-weight="600" fill="#2B2228">${f1(b)}</text>`;
+      const label = `${nm}: ${IT ? "da" : "from"} ${f1(a)} km ${IT ? "a" : "to"} ${f1(b)} km`;
+      box.insertAdjacentHTML("beforeend", `<div><div class="t"><b>${nm}</b>${long ? ", " + long : ""}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s}</svg></div>`);
+    });
+    window.__ready = true;
+  })();
+</script>
+</body>
+</html>

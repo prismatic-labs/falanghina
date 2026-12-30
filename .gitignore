@@ -1,0 +1,15 @@
+data/
+out/
+shots/
+.venv/
+__pycache__/
+.DS_Store
+# digitised from an Osservatorio Vesuviano bulletin, whose contents may be shared only for civil-protection purposes
+uplift/rite_2025_2026_weekly.csv
+# quotes values from the same bulletin, and the scripts that read it
+uplift/results.md
+uplift/digitize_rite_2025.py
+uplift/uplift_2025.py
+# notes for working sessions and unpublished drafts
+CLAUDE.md
+drafts/

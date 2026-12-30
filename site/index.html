@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falanghina · Dove avvengono i terremoti nei Campi Flegrei?</title>
+<meta name="description" content="Un racconto visivo dei terremoti dei Campi Flegrei: dove avvengono, a che profondità partono e se il meteo c&#x27;entra. In English: where the Campi Flegrei earthquakes happen, how deep they start, and whether the weather plays a part.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falanghina · Prismatic Labs">
+<meta property="og:title" content="Falanghina · Dove avvengono i terremoti nei Campi Flegrei?">
+<meta property="og:description" content="Un racconto visivo dei terremoti dei Campi Flegrei: dove avvengono, a che profondità partono e se il meteo c&#x27;entra. In English: where the Campi Flegrei earthquakes happen, how deep they start, and whether the weather plays a part.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://prismatic-labs.github.io/falanghina/">
+<meta property="og:image" content="https://prismatic-labs.github.io/falanghina/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mappa di Pozzuoli con migliaia di piccoli terremoti, punti color vino che formano un anello attorno al porto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=1798661029">
+<link rel="stylesheet" href="story.css?v=1798661029">
+</head>
+<body>
+<nav class="topbar story-bar" aria-label="Navigation">
+  <a class="brand" href="https://prismaticlabs.ai" aria-label="Prismatic Labs"><img src="img/prismatic-labs.png" alt="Prismatic Labs" width="107" height="26"></a>
+  <a class="project" href="index.html">Falanghina</a>
+  <div class="pages"><a href="index.html" aria-current="page" data-i18n="nav_story">The story</a><a href="explore.html" data-i18n="nav_explore">Explore the data</a><a href="research.html" data-i18n="nav_research">Active research</a></div>
+  <div class="toc-wrap"><button type="button" class="toc-btn" aria-expanded="false" aria-controls="toc"><span data-i18n="toc">Contents</span> ▾</button><div class="toc" id="toc" hidden></div></div>
+  <div class="chapters"><a href="#" data-go="intro" data-i18n="ch_map">The map</a><a href="#" data-go="under" data-i18n="ch_under">Underground</a><a href="#" data-go="size" data-i18n="ch_time">Magnitude and time</a><a href="#" data-go="calendar" data-i18n="ch_weather">Weather</a></div>
+  <div class="lang" role="group" aria-label="Language / Lingua">
+    <button type="button" data-lang="en"><span class="long">English</span><span class="short">EN</span></button><button type="button" data-lang="it"><span class="long">Italiano</span><span class="short">IT</span></button>
+  </div>
+</nav>
+<nav class="rail" aria-label="Steps"></nav>
+<main class="story">
+  <header class="page story-head">
+    <h1 data-i18n="h1"></h1>
+    <p class="lede" data-i18n="lede"></p>
+    <p class="notice" data-i18n="notice"></p>
+  </header>
+  <div class="steps">
+    <div class="step" data-step="intro"><div class="card" data-i18n="s_intro"></div></div>
+    <div class="step" data-step="ring"><div class="card" data-i18n="s_ring"></div></div>
+    <div class="step" data-step="caldera"><div class="card" data-i18n="s_caldera"></div></div>
+    <div class="step" data-step="ne"><div class="card" data-i18n="s_ne"></div></div>
+    <div class="step" data-step="east"><div class="card" data-i18n="s_east"></div></div>
+    <div class="step" data-step="west"><div class="card" data-i18n="s_west"></div></div>
+    <div class="step" data-step="under"><div class="card" data-i18n="s_under"></div></div>
+    <div class="step tall" data-step="slice"><div class="card" data-i18n="s_slice"></div></div>
+    <div class="step" data-step="shape"><div class="card" data-i18n="s_shape"></div></div>
+    <div class="step" data-step="column"><div class="card" data-i18n="s_column"></div></div>
+    <div class="step" data-step="core"><div class="card" data-i18n="s_core"></div></div>
+    <div class="step" data-step="side"><div class="card" data-i18n="s_side"></div></div>
+    <div class="step" data-step="size"><div class="card" data-i18n="s_size"></div></div>
+    <div class="step" data-step="time"><div class="card" data-i18n="s_time"></div></div>
+    <div class="step" data-step="calendar"><div class="card" data-i18n="s_calendar"></div></div>
+    <div class="step" data-step="square"><div class="card" data-i18n="s_square"></div></div>
+    <div class="step" data-step="annual"><div class="card" data-i18n="s_annual"></div></div>
+    <div class="step" data-step="tannual"><div class="card" data-i18n="s_tannual"></div></div>
+    <div class="step" data-step="days"><div class="card" data-i18n="s_days"></div></div>
+    <div class="step" data-step="end"><div class="card" data-i18n="s_end"></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <div id="smap"></div>
+    <svg id="annBack"></svg>
+    <canvas id="dots"></canvas>
+    <svg id="ann"></svg>
+  </div>
+</main>
+
+<footer class="after">
+  <h2 data-i18n="dataH"></h2>
+  <ul class="ruled" data-i18n="dataList"></ul>
+</footer>
+
+<div id="tip" class="tip" role="status" aria-live="polite"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="story-text.js?v=1798661029"></script>
+<script src="story.js?v=1798661029"></script>
+</body>
+</html>

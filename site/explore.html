@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falanghina · I terremoti dei Campi Flegrei e il meteo</title>
+<meta name="description" content="I terremoti dei Campi Flegrei dal 2022 accanto alla pioggia e alla temperatura di ogni giorno. In English: the Campi Flegrei earthquakes since 2022 beside the rain and temperature of each day.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falanghina · Prismatic Labs">
+<meta property="og:title" content="Falanghina · I terremoti dei Campi Flegrei e il meteo">
+<meta property="og:description" content="I terremoti dei Campi Flegrei dal 2022 accanto alla pioggia e alla temperatura di ogni giorno. In English: the Campi Flegrei earthquakes since 2022 beside the rain and temperature of each day.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://prismatic-labs.github.io/falanghina/explore.html">
+<meta property="og:image" content="https://prismatic-labs.github.io/falanghina/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mappa di Pozzuoli con migliaia di piccoli terremoti, punti color vino che formano un anello attorno al porto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=1798661029">
+<link rel="stylesheet" href="story.css?v=1798661029">
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a class="brand" href="https://prismaticlabs.ai" aria-label="Prismatic Labs"><img src="img/prismatic-labs.png" alt="Prismatic Labs" width="107" height="26"></a>
+  <a class="project" href="index.html">Falanghina</a>
+  <div class="pages"><a href="index.html"><span class="long" data-i18n="e_nav_story">The story</span><span class="short" data-i18n="e_nav_story_s">Story</span></a><a href="explore.html" aria-current="page"><span class="long" data-i18n="e_nav_explore">Explore the data</span><span class="short" data-i18n="e_nav_explore_s">Data</span></a><a href="research.html"><span class="long" data-i18n="e_nav_research">Active research</span><span class="short" data-i18n="e_nav_research_s">Research</span></a></div>
+  <div class="lang" role="group" aria-label="Language / Lingua">
+    <button type="button" data-lang="en"><span class="long">English</span><span class="short">EN</span></button><button type="button" data-lang="it"><span class="long">Italiano</span><span class="short">IT</span></button>
+  </div>
+</nav>
+<header class="page story-head">
+  <h1 data-i18n="e_h1">Campi Flegrei earthquakes and the weather</h1>
+  <p class="lede" data-i18n="e_lede">The ground under Pozzuoli, just west of Naples, rose about 1.4 metres from 2005 to the end of 2024, and it is still rising. These charts compare the earthquakes with the weather and show where the strong ones start. In the calendar you can set the quakes since 2022 beside the rain of each week; <span data-touch="tapDiamond">click a diamond</span> to see on the map where that quake happened.</p>
+  <p class="notice" data-i18n="e_notice">This site tells the story of public data. It is not a monitoring service and makes no forecasts: the official information comes from the <a href="https://www.ov.ingv.it/">Osservatorio Vesuviano</a> and the <a href="https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/">Civil Protection Department</a>.</p>
+</header>
+
+<main>
+<section>
+  <h2 data-i18n="e_cal_h">Strong quakes through the year</h2>
+  <div class="knobs">
+    <label class="knob" data-i18n="e_cal_knob">Quakes of magnitude <output id="calOut">3.0</output> or more <input type="range" id="calMag" min="2.5" max="4.5" step="0.1" value="3"></label>
+    <p class="reading" data-fill="calText"></p>
+  </div>
+  <div id="calendar" class="chart"></div>
+  <p class="caption" data-i18n="e_cal_cap">Blue bars: rain per week. Shading: October to March. Magnitudes are the Osservatorio Vesuviano's. <span data-touch="TapDiamond">Click a diamond</span> to see that quake on the map at the bottom of the page.</p>
+  <p class="reading note" data-fill="calNote"></p>
+</section>
+
+<section>
+  <h2 data-i18n="e_sq_h">How much had it rained before the strong quakes? Was it warmer than usual?</h2>
+  <div class="row square-row">
+    <div id="square" class="chart"></div>
+    <div class="square-text">
+      <label class="knob" data-i18n="e_sq_knob">Comparison period: <output id="sqOut">30</output> days <input type="range" id="sqDays" min="3" max="120" step="1" value="30"></label>
+      <p data-i18n="e_sq_p1">Each diamond is a day with a quake of magnitude 3 or more. For each such day we take the days within 45 days before and after it that had no quake of magnitude 3 or more, and compare the period before it with the same period before each of them. You can change the length of the period with the slider. Below is the comparison for <span data-fill="sqDay">one of them</span>; <span data-touch="sqTap">hover over any diamond to see its own</span>.</p>
+      <div class="example">
+        <p class="ex-line" id="exRain"></p>
+        <div id="exRainSvg" class="strip"></div>
+        <p class="ex-line" id="exTemp"></p>
+        <div id="exTempSvg" class="strip"></div>
+      </div>
+      <p data-i18n="e_sq_p2">If weather set off strong quakes, the diamonds would crowd to the right, to the top or into one corner. By chance each corner holds about a quarter of the <span data-fill="dayCount"></span> days.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 data-i18n="e_z_h">Three clusters of strong quakes</h2>
+  <div class="knobs">
+    <div class="knob"><span data-i18n="e_year">Year</span>
+      <div class="seg small" role="radiogroup" aria-label="Year">
+        <button type="button" data-zy="0" class="on" role="radio" aria-checked="true" data-i18n="e_all">all</button>
+        <button type="button" data-zy="2022" role="radio" aria-checked="false">2022</button>
+        <button type="button" data-zy="2023" role="radio" aria-checked="false">2023</button>
+        <button type="button" data-zy="2024" role="radio" aria-checked="false">2024</button>
+        <button type="button" data-zy="2025" role="radio" aria-checked="false">2025</button>
+        <button type="button" data-zy="2026" role="radio" aria-checked="false">2026</button>
+      </div>
+    </div>
+    <p class="reading" data-i18n="e_z_read">The quakes form a ring around Pozzuoli harbour, and the strong ones gather on three stretches of it. The north-east cluster is the busiest and the shallowest; the west cluster is the deepest and grew last. All three have the same mix of small and large quakes, and none of them responds to rain.</p>
+  </div>
+  <div id="zones" class="zones"></div>
+  <p class="caption" data-i18n="e_z_cap">Dots: quakes in the detailed catalogue, which ends in March 2025. Diamonds: quakes of magnitude 2.5 or more, with the Osservatorio Vesuviano's magnitudes, placed where the detailed catalogue located them until March 2025 and where INGV did after. Grey line: the coast. <span data-touch="TapCluster">Click a cluster's name</span> to show only that cluster on the map below.</p>
+</section>
+
+<section>
+  <h2 data-i18n="e_dm_h">Depth and size</h2>
+  <p class="reading" data-i18n="e_dm_read">Each dot is a quake from the detailed catalogue. Drag the dashed line to split them by depth.</p>
+  <div id="depthmag" class="chart"></div>
+</section>
+
+<section>
+  <h2 data-i18n="e_an_h">Rain and temperature since 1940</h2>
+  <div class="knobs">
+    <div class="seg small" role="radiogroup" aria-label="Rain or temperature"><button type="button" data-ak="rain" class="on" role="radio" aria-checked="true" data-i18n="e_an_rain">rain</button><button type="button" data-ak="temp" role="radio" aria-checked="false" data-i18n="e_an_temp">temperature</button></div>
+    <label class="knob" data-i18n="e_an_knob">Dark line: average over <output id="annOut">10</output> years <input type="range" id="annYears" min="1" max="20" step="1" value="10"></label>
+    <p class="reading" data-i18n="e_an_read">Over decades, the quakes have come in the periods when the ground rises, shaded here, and the weather was different in each. The bars at the bottom count the quakes of magnitude 3 or more since the catalogue begins, in 1983. The 1969 to 1972 crisis came in the wettest four years in a row on record and in cooler than average years; the current one has come with about average rain and in the warmest years of the record. The weather does not explain when the quakes come.</p>
+  </div>
+  <div id="annual" class="chart"></div>
+</section>
+
+<section class="explore" id="explore">
+  <h2 data-i18n="e_ex_h">Map of the quakes</h2>
+  <div class="controls" id="controls">
+    <div class="ctl">
+      <span class="ctl-label" data-i18n="e_cat">Catalogue</span>
+      <div class="seg" role="radiogroup" aria-label="Catalogue">
+        <button type="button" data-cat="tan" class="on" role="radio" aria-checked="true" data-i18n="e_cat_tan">Detailed, 2022 to Mar 2025</button>
+        <button type="button" data-cat="ingv" role="radio" aria-checked="false" data-i18n="e_cat_ingv">INGV, 2018 to 2026</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label" data-i18n="e_cluster">Cluster</span>
+      <div class="seg" role="radiogroup" aria-label="Cluster">
+        <button type="button" data-zone="-1" class="on" role="radio" aria-checked="true" data-i18n="e_all">all</button>
+        <button type="button" data-zone="0" role="radio" aria-checked="false" data-i18n="e_ne">north-east</button>
+        <button type="button" data-zone="1" role="radio" aria-checked="false" data-i18n="e_e">east</button>
+        <button type="button" data-zone="2" role="radio" aria-checked="false" data-i18n="e_w">west</button>
+      </div>
+    </div>
+    <label class="ctl">
+      <span class="ctl-label" data-i18n="e_minmag">Smallest magnitude <output id="minMagOut">0.0</output></span>
+      <input type="range" id="minMag" min="-1" max="3" step="0.1" value="0">
+    </label>
+    <div class="ctl">
+      <span class="ctl-label" data-i18n="e_depth">Depth <output id="depOut">0 to 8 km</output></span>
+      <div class="dual">
+        <div class="track"></div><div class="fill" id="depFill"></div>
+        <input type="range" id="d0" min="0" max="8" step="0.1" value="0" aria-label="Shallowest depth">
+        <input type="range" id="d1" min="0" max="8" step="0.1" value="8" aria-label="Deepest depth">
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label" data-i18n="e_diam">Show a diamond from magnitude</span>
+      <div class="seg" role="radiogroup" aria-label="Diamonds from magnitude">
+        <button type="button" data-s="2.5" role="radio" aria-checked="false" data-i18n="e_s25">2.5</button>
+        <button type="button" data-s="3" class="on" role="radio" aria-checked="true">3</button>
+        <button type="button" data-s="3.5" role="radio" aria-checked="false" data-i18n="e_s35">3.5</button>
+        <button type="button" data-s="4" role="radio" aria-checked="false">4</button>
+      </div>
+    </div>
+    <div class="ctl count"><span id="countOut"></span></div>
+  </div>
+  <div class="row map-row">
+    <div class="map-wrap"><div id="map" aria-label="Map of quake epicentres"></div><div id="mapDate" class="map-date" hidden></div></div>
+    <div class="xsec-wrap">
+      <div class="xsec-head">
+        <span data-i18n="e_side">Side view</span>
+        <div class="seg small" role="radiogroup" aria-label="Section direction">
+          <button type="button" data-axis="we" class="on" role="radio" aria-checked="true" data-i18n="e_we">west to east</button>
+          <button type="button" data-axis="sn" role="radio" aria-checked="false" data-i18n="e_sn">south to north</button>
+        </div>
+      </div>
+      <div id="xsec"></div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="tl-bar">
+    <button type="button" id="play" class="play" data-i18n="e_play">Play</button>
+    <div class="ctl-inline"><span class="ctl-label" data-i18n="e_win">Period</span>
+      <div class="seg small" role="radiogroup" aria-label="Window">
+        <button type="button" data-win="7" role="radio" aria-checked="false" data-i18n="e_w1">1 week</button>
+        <button type="button" data-win="30" class="on" role="radio" aria-checked="true" data-i18n="e_m1">1 month</button>
+        <button type="button" data-win="91" role="radio" aria-checked="false" data-i18n="e_m3">3 months</button>
+        <button type="button" data-win="365" role="radio" aria-checked="false" data-i18n="e_y1">1 year</button>
+      </div>
+    </div>
+    <div class="ctl-inline"><span class="ctl-label" data-i18n="e_speed">Speed</span>
+      <div class="seg small" role="radiogroup" aria-label="Speed">
+        <button type="button" data-speed="0.4" role="radio" aria-checked="false" data-i18n="e_slow">slow</button>
+        <button type="button" data-speed="1" class="on" role="radio" aria-checked="true" data-i18n="e_med">medium</button>
+        <button type="button" data-speed="2.5" role="radio" aria-checked="false" data-i18n="e_fast">fast</button>
+      </div>
+    </div>
+    <span id="periodOut" class="period"></span>
+    <button type="button" id="resetTime" class="link" hidden data-i18n="e_alldates">show all dates</button>
+    <label class="inline tl-opt" data-i18n="e_log"><input type="checkbox" id="logScale" checked> log scale</label>
+  </div>
+  <div id="timeline"></div>
+  <p class="caption" data-i18n="e_tl_cap">Drag across the daily chart to pick a period, then drag the shaded box to move through time, or press Play.</p>
+</section>
+
+<section class="notes">
+  <h2 data-i18n="e_notes_h">Method and sources</h2>
+  <details>
+    <summary data-i18n="e_sum">The statistical test and every result</summary>
+    <p data-i18n="e_n1">We estimated the number of quakes each day from the season, the day of the week, the long-term trend and the quakes of the previous week. Then we added the weather: rain, temperature, both together, or rain minus evaporation. To see how much the match between weather and quakes mattered, we repeated each test with the weather of each year swapped for that of a randomly chosen year. The tests ran on three catalogues, on shallow, middle and deep quakes, on each of the three clusters, and on Vesuvius as a control. Across them there is no stable link between the weather and the quakes. One of the 79 rows falls under 0.05, temperature at the STH station (0.044); with 79 tests, about four would do so by chance alone, and the same test without the seasonal terms gives 0.07.</p>
+    <p class="small" data-i18n="e_n2">Gain is how much the model improved when the weather was added; the next column is the gain that the weather of a random other year reaches 5% of the time. The last column is the share of random years that did at least as well; under 0.05 is in bold. One sensitivity run, INGV days with a quake of magnitude 2.5 or more, did not converge (too few such days for the model) and is left out.</p>
+    <div class="table-scroll"><table class="plain" id="tests"></table></div>
+  </details>
+  <ul class="ruled">
+    <li data-i18n="e_src1">Detailed catalogue: Tan, Tramelli, Gammaldi, Beroza, Ellsworth and Marzocchi (2025), <a href="https://doi.org/10.1126/science.adw9038">Science</a>, data on <a href="https://doi.org/10.5281/zenodo.16562216">Zenodo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: 54,319 quakes from January 2022 to March 2025, found and located with machine learning, on one magnitude scale. 43,087 of them have a magnitude, and those are the ones used here. Until 20 March 2025 the charts at the top place the strong quakes where this catalogue located them, when it lists them; their magnitudes are always the Osservatorio Vesuviano's. It gives lower magnitudes than the Osservatorio Vesuviano for the largest quakes (the 4.4 of 20 May 2024 is 3.5 in it).</li>
+    <li data-i18n="e_src2">INGV catalogue: the <a href="https://webservices.ingv.it/">INGV event service</a> (<a href="https://doi.org/10.13127/ISIDE">ISIDe</a>), limited to 8 km depth and 7 km from Pozzuoli. From 2024 it carries the Osservatorio Vesuviano's magnitudes, which the charts at the top use. Through 2023 its larger quakes carry the national bulletin's magnitude, which runs about a unit below the Osservatorio Vesuviano's (the 27 September 2023 quake is 3.1 here and 4.2 in the Observatory's count), so for 2022 and 2023 the charts at the top use the Observatory's own catalogue (GOSSIP: Ricciolino, Lo Bascio and Esposito 2024, <a href="https://doi.org/10.13127/gossip">INGV</a>). The event service's locations are routine rather than relocated, and the most recent quakes are preliminary. INGV shares both catalogues under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    <li data-i18n="e_src3">Clusters: the strong quakes of the detailed catalogue grouped by location (k-means with three groups, which separated them best), then every quake assigned by its direction from Pozzuoli harbour. Coastline: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. Map: <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles, data from OpenStreetMap. Code: D3 (<a href="vendor/LICENSE-d3.txt">ISC licence</a>) and MapLibre GL JS (<a href="vendor/LICENSE-maplibre.txt">BSD licence</a>).</li>
+    <li data-i18n="e_src4">Weather: <a href="https://open-meteo.com/">weather data by Open-Meteo.com</a> (Zippenfenig 2023, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) at 40.83 N, 14.12 E, from the ERA5 reanalysis (Hersbach and others 2020). The yearly rain and temperature since 1940 use ERA5 alone and are less reliable before 1979. The single days since 2022 use Open-Meteo's default mix, which adds the ECMWF IFS model from 2017. Contains modified Copernicus Climate Change Service information, 2026. Quakes per year: magnitude 3 or more, from the Osservatorio Vesuviano's catalogue from May 1983 and the INGV event service from 2024; neither lists a quake of magnitude 3 or more near Pozzuoli from 1985 to 2018. In the weather comparison, temperature is compared with the 1991 to 2020 normal for each calendar day.</li>
+    <li data-i18n="e_src5">Uplift periods: Petrosino and others (2021) and Vanorio and others (2025). Uplift since 2005: the RITE GPS station at Pozzuoli harbour (De Martino and others 2025, <a href="https://doi.org/10.5281/zenodo.17132077">Zenodo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), whose series runs to the end of 2024.</li>
+    <li data-i18n="e_src6">Vesuvius is the control: same weather, no uplift. Its tests find no clear effect of the weather either. On days with 10 mm more rain, the odds of recording at least one quake there were about 15% lower (odds ratio 0.85), but rain as a whole is not significant (p = 0.087), and the model does not say why.</li>
+  </ul>
+</section>
+</main>
+
+<div id="tip" class="tip" role="status" aria-live="polite"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="explore-text.js?v=1798661029"></script>
+<script src="app.js?v=1798661029"></script>
+</body>
+</html>
